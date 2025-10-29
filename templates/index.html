@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fakta Hewan 🐾</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="navigation">
+        <a href="/" class="nav-link active"><i class="fas fa-home"></i> Beranda</a>
+        <a href="/random" class="nav-link"><i class="fas fa-dice"></i> Fakta Random</a>
+    </div>
+
+    <div class="container">
+        <h1>Fakta Hewan 🐾</h1>
+        <p class="subtitle">Temukan fakta menarik tentang berbagai hewan lucu!</p>
+
+        <div class="filter-section">
+            <label for="animal-type-filter">Pilih Tipe Hewan:</label>
+            <select id="animal-type-filter">
+                <option value="">Semua Tipe</option>
+            </select>
+            <button id="refresh-btn" class="refresh-button">
+                <i class="fas fa-sync-alt"></i> Muat Ulang
+            </button>
+        </div>
+
+        <div class="loading-spinner" id="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Memuat data...</p>
+        </div>
+
+        <div class="cards-container" id="cards-container">
+            <!-- Kartu hewan akan muncul di sini -->
+        </div>
+    </div>
+
+    <script>
+        // Initialize DOM elements
+        const cardsContainer = document.getElementById('cards-container');
+        const typeFilter = document.getElementById('animal-type-filter');
+        const refreshBtn = document.getElementById('refresh-btn');
+        const loadingSpinner = document.getElementById('loading-spinner');
+        let favorites = JSON.parse(localStorage.getItem('favoriteAnimals') || '[]');
+
+        // Load animal types
+        async function loadAnimalTypes() {
+            try {
+                const res = await fetch('/animal_types');
+                const types = await res.json();
+                types.forEach(type => {
+                    const option = document.createElement('option');
+                    option.value = type;
+                    option.textContent = type;
+                    typeFilter.appendChild(option);
+                });
+            } catch(err) {
+                console.error('Gagal load tipe hewan:', err);
+            }
+        }
+
+        // Load animals
+        async function loadAnimals() {
+            // Show loading spinner
+            loadingSpinner.classList.add('active');
+            cardsContainer.innerHTML = '';
+            
+            try {
+                const type = typeFilter.value;
+                const url = type ? `/random_animal?type=${encodeURIComponent(type)}` : '/random_animal';
+                
+                // Load 6 animals in parallel for better performance
+                const promises = Array(6).fill().map(() => 
+                    fetch(url)
+                        .then(res => res.ok ? res.json() : Promise.reject('Failed to fetch'))
+                        .catch(err => null) // Handle individual failures gracefully
+                );
+                
+                const animals = await Promise.all(promises);
+                
+                // Hide loading spinner
+                loadingSpinner.classList.remove('active');
+                
+                // Create cards for successfully loaded animals
+                animals.forEach(animal => {
+                    if (animal) {
+                        createAnimalCard(animal);
+                    }
+                });
+
+                // Show message if no animals were loaded
+                if (!animals.some(a => a)) {
+                    cardsContainer.innerHTML = `
+                        <div class="no-results">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <p>Tidak ada hewan ditemukan untuk tipe ini</p>
+                        </div>
+                    `;
+                }
+            } catch(err) {
+                console.error('Gagal load hewan:', err);
+                loadingSpinner.classList.remove('active');
+                cardsContainer.innerHTML = `
+                    <div class="no-results">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <p>Terjadi kesalahan saat memuat data</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Create card
+        function createAnimalCard(animal) {
+            const card = document.createElement('div');
+            card.className = 'card fade-in';
+            card.innerHTML = `
+                <div class="card-header">
+                    <h2>${animal.name}</h2>
+                    <button class="favorite-btn"><i class="${favorites.some(f => f.id===animal.id)?'fas':'far'} fa-heart"></i></button>
+                </div>
+                <img src="${animal.image}" alt="${animal.name}">
+                <div class="info-section">
+                    <span><strong>Tipe:</strong> ${animal.type}</span><br>
+                    <span><strong>Umur:</strong> ${animal.age} tahun</span>
+                </div>
+                <div class="fact-section">
+                    <i class="far fa-lightbulb"></i>
+                    <p>${animal.fact}</p>
+                </div>
+                <div class="share-buttons">
+                    <button class="share-btn" data-platform="facebook"><i class="fab fa-facebook"></i></button>
+                    <button class="share-btn" data-platform="twitter"><i class="fab fa-twitter"></i></button>
+                    <button class="share-btn" data-platform="whatsapp"><i class="fab fa-whatsapp"></i></button>
+                </div>
+            `;
+
+            // Favorite button
+            const favBtn = card.querySelector('.favorite-btn i');
+            card.querySelector('.favorite-btn').onclick = () => {
+                const index = favorites.findIndex(f => f.id===animal.id);
+                if (index===-1) {
+                    favorites.push(animal);
+                    favBtn.classList.replace('far','fas');
+                } else {
+                    favorites.splice(index,1);
+                    favBtn.classList.replace('fas','far');
+                }
+                localStorage.setItem('favoriteAnimals', JSON.stringify(favorites));
+            };
+
+            // Share buttons
+            const shareButtons = card.querySelectorAll('.share-btn');
+            shareButtons.forEach(btn => {
+                btn.onclick = () => {
+                    const platform = btn.dataset.platform;
+                    const text = `Fakta menarik tentang ${animal.name}: ${animal.fact}`;
+                    const url = window.location.href;
+                    let shareUrl = '';
+                    switch(platform){
+                        case 'facebook': shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`; break;
+                        case 'twitter': shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`; break;
+                        case 'whatsapp': shareUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(text+' '+url)}`; break;
+                    }
+                    window.open(shareUrl,'_blank');
+                };
+            });
+
+            cardsContainer.appendChild(card);
+        }
+
+        // Add event listeners
+        typeFilter.addEventListener('change', loadAnimals);
+        refreshBtn.addEventListener('click', loadAnimals);
+        
+        // Initialize
+        loadAnimalTypes().then(loadAnimals);
+    </script>
+</body>
+</html>

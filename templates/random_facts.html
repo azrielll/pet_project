@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fakta Random Hewan 🎲</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="navigation">
+        <a href="/" class="nav-link"><i class="fas fa-home"></i> Beranda</a>
+        <a href="/random" class="nav-link active"><i class="fas fa-dice"></i> Fakta Random</a>
+    </div>
+
+    <div class="random-facts-page">
+        <h1>Fakta Random Hewan 🎲</h1>
+        <p class="subtitle">Temukan fakta menarik tentang hewan secara acak!</p>
+        
+        <div class="random-facts-container">
+            <div id="random-fact-card" class="fact-card">
+                <!-- Random fact will appear here -->
+            </div>
+            <button id="new-fact-btn" class="large-button">
+                <i class="fas fa-dice"></i> Fakta Baru
+            </button>
+        </div>
+    </div>
+
+    <script>
+        async function loadRandomFact() {
+            try {
+                const res = await fetch('/random_animal');
+                if (!res.ok) throw new Error('Failed to fetch');
+                const animal = await res.json();
+                
+                const factCard = document.getElementById('random-fact-card');
+                factCard.innerHTML = `
+                    <div class="fact-content fade-in">
+                        <img src="${animal.image}" alt="${animal.name}" class="fact-image">
+                        <h2>${animal.name}</h2>
+                        <div class="fact-details">
+                            <span class="tag"><i class="fas fa-paw"></i> ${animal.type}</span>
+                            <span class="tag"><i class="fas fa-birthday-cake"></i> ${animal.age} tahun</span>
+                        </div>
+                        <div class="fact-text">
+                            <i class="far fa-lightbulb"></i>
+                            <p>${animal.fact}</p>
+                        </div>
+                        <div class="share-buttons">
+                            <button class="share-btn" data-platform="facebook"><i class="fab fa-facebook"></i></button>
+                            <button class="share-btn" data-platform="twitter"><i class="fab fa-twitter"></i></button>
+                            <button class="share-btn" data-platform="whatsapp"><i class="fab fa-whatsapp"></i></button>
+                        </div>
+                    </div>
+                `;
+
+                // Setup share buttons
+                const shareButtons = factCard.querySelectorAll('.share-btn');
+                shareButtons.forEach(btn => {
+                    btn.onclick = () => {
+                        const platform = btn.dataset.platform;
+                        const text = `Fakta menarik tentang ${animal.name}: ${animal.fact}`;
+                        const url = window.location.href;
+                        let shareUrl = '';
+                        switch(platform){
+                            case 'facebook': shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`; break;
+                            case 'twitter': shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`; break;
+                            case 'whatsapp': shareUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(text+' '+url)}`; break;
+                        }
+                        window.open(shareUrl,'_blank');
+                    };
+                });
+            } catch(err) {
+                console.error('Gagal load fakta random:', err);
+            }
+        }
+
+        // Load random fact when clicking the button
+        document.getElementById('new-fact-btn').addEventListener('click', loadRandomFact);
+        
+        // Load initial random fact
+        loadRandomFact();
+    </script>
+</body>
+</html>

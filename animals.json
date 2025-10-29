@@ -1,0 +1,163 @@
+[
+    {
+        "id": 1,
+        "name": "Kucing Persia",
+        "type": "Kucing",
+        "age": 2,
+        "fact": "Kucing Persia adalah salah satu ras tertua, berasal dari Persia kuno (Iran). Mereka dapat tidur hingga 20 jam sehari dan memiliki kepribadian yang tenang dan manis.",
+        "image": "images/kucing_persia.jpg"
+    },
+    {
+        "id": 2,
+        "name": "Anjing Golden Retriever",
+        "type": "Anjing",
+        "age": 3,
+        "fact": "Golden Retriever memiliki 'soft mouth' yang memungkinkan mereka membawa telur tanpa memecahkannya. Mereka juga salah satu anjing paling cerdas, peringkat 4 dari 138 ras.",
+        "image": "images/anjing_golden.jpg"
+    },
+    {
+        "id": 3,
+        "name": "Kelinci Anggora",
+        "type": "Kelinci",
+        "age": 1,
+        "fact": "Kelinci Anggora berasal dari Turki dan merupakan salah satu ras kelinci tertua. Bulu mereka yang lembut sering digunakan untuk membuat sweater mewah.",
+        "image": "images/kelinci_anggora.jpg"
+    },
+    {
+        "id": 4,
+        "name": "Burung Kakak Tua",
+        "type": "Burung",
+        "age": 5,
+        "fact": "Kakak Tua dapat hidup hingga 80 tahun dan memiliki kecerdasan setara anak usia 4-6 tahun. Mereka dapat mengingat hingga 100 kata dan frasa.",
+        "image": "images/burung_kakaktua.jpg"
+    },
+    {
+        "id": 5,
+        "name": "Kucing Maine Coon",
+        "type": "Kucing",
+        "age": 4,
+        "fact": "Maine Coon adalah kucing domestik terbesar, dengan rekor panjang hingga 123 cm. Mereka suka bermain dengan air dan memiliki bulu tahan air.",
+        "image": "images/kucing_maine.jpg"
+    },
+    {
+        "id": 6,
+        "name": "Anjing Siberian Husky",
+        "type": "Anjing",
+        "age": 3,
+        "fact": "Husky dapat berlari dengan kecepatan hingga 30 km/jam dan mata birunya memiliki lapisan khusus yang melindungi dari silau salju.",
+        "image": "images/anjing_siberian_husky.jpeg"
+    },
+    {
+        "id": 7,
+        "name": "Kelinci Holland Lop",
+        "type": "Kelinci",
+        "age": 2,
+        "fact": "Holland Lop adalah kelinci terkecil dari semua ras lop, dengan telinga yang menggantung sempurna. Mereka sangat populer karena sifatnya yang ramah.",
+        "image": "images/kelinci_holland.jpg"
+    },
+    {
+        "id": 8,
+        "name": "Burung Merak",
+        "type": "Burung",
+        "age": 6,
+        "fact": "Bulu ekor merak jantan dapat mencapai panjang 1,5 meter. Mereka menggunakan ekornya untuk menari dan memikat betina dengan membuat getaran ultrasonik.",
+        "image": "images/burung_merak.jpg"
+    },
+    {
+        "id": 9,
+        "name": "Kucing Siamese",
+        "type": "Kucing",
+        "age": 3,
+        "fact": "Kucing Siamese lahir sepenuhnya putih, dan titik warnanya berkembang berdasarkan suhu tubuh. Mereka juga dikenal sebagai 'Meezer' karena suaranya yang khas.",
+        "image": "images/kucing_siam.jpg"
+    },
+    {
+        "id": 10,
+        "name": "Anjing Beagle",
+        "type": "Anjing",
+        "age": 2,
+        "fact": "Beagle memiliki 220 juta reseptor penciuman, dibandingkan manusia yang hanya 5 juta. Mereka dapat mengingat bau selama bertahun-tahun.",
+        "image": "images/anjing_beagle.jpg"
+    },
+    {
+        "id": 11,
+        "name": "Kelinci Rex",
+        "type": "Kelinci",
+        "age": 1,
+        "fact": "Kelinci Rex memiliki gen resesif khusus yang membuat bulunya sangat pendek dan lembut seperti beludru. Mereka sering disebut 'Kucing dari Dunia Kelinci'.",
+        "image": "images/kelinci_rex.jpg"
+    },
+    {
+        "id": 12,
+        "name": "Burung Kenari",
+        "type": "Burung",
+        "age": 2,
+        "fact": "Hanya kenari jantan yang dapat bernyanyi. Mereka dapat mempelajari hingga 30 lagu berbeda dan mengingat semuanya dengan sempurna.",
+        "image": "images/burung_kenari.jpg"
+    },
+    {
+        "id": 13,
+        "name": "Kucing Bengal",
+        "type": "Kucing",
+        "age": 2,
+        "fact": "Bengal adalah hasil persilangan dengan kucing leopard Asia. Mereka suka air dan bisa diajarkan untuk berjalan dengan tali kekang seperti anjing.",
+        "image": "images/kucing_bengal.jpg"
+    },
+    {
+        "id": 14,
+        "name": "Anjing Dachshund",
+        "type": "Anjing",
+        "age": 4,
+        "fact": "Dachshund awalnya dibiakkan untuk berburu musang dan hewan liang. Bentuk tubuhnya yang unik memungkinkan mereka masuk ke dalam liang dengan mudah.",
+        "image": "images/anjing_dachsund.jpg"
+    },
+    {
+        "id": 15,
+        "name": "Kelinci Lionhead",
+        "type": "Kelinci",
+        "age": 1,
+        "fact": "Lionhead mendapat namanya dari mane (surai) yang mengelilingi kepalanya. Gen yang menyebabkan surai ini ditemukan secara tidak sengaja di Perancis.",
+        "image": "images/kelinci_lionhead.jpg"
+    },
+    {
+        "id": 16,
+        "name": "Burung Nuri",
+        "type": "Burung",
+        "age": 4,
+        "fact": "Nuri tidak hanya meniru suara, tapi juga memahami konteks. Mereka dapat menggunakan kata-kata dalam situasi yang tepat dan memiliki kecerdasan setara anak 5 tahun.",
+        "image": "images/burung_nuri.jpg"
+    },
+    {
+        "id": 17,
+        "name": "Kucing Ragdoll",
+        "type": "Kucing",
+        "age": 3,
+        "fact": "Ragdoll mendapat nama dari kecenderungan mereka untuk melemas seperti boneka kain saat digendong. Mereka juga salah satu kucing terbesar.",
+        "image": "images/kucing_ragdoll.jpg"
+    },
+    {
+        "id": 18,
+        "name": "Anjing Poodle",
+        "type": "Anjing",
+        "age": 5,
+        "fact": "Poodle awalnya adalah anjing pemburu bebek. Potongan rambut mereka yang khas dirancang untuk melindungi sendi dan organ vital saat berenang.",
+        "image": "images/anjing_poodle.jpg"
+    },
+    {
+        "id": 19,
+        "name": "Kelinci Dutch",
+        "type": "Kelinci",
+        "age": 2,
+        "fact": "Dutch dikenal sebagai 'kelinci tuxedo' karena pola warna hitam-putih klasiknya. Pola ini hasil dari genetika yang sangat spesifik.",
+        "image": "images/kelinci_dutch.jpg"
+    },
+    {
+        "id": 20,
+        "name": "Burung Lovebird",
+        "type": "Burung",
+        "age": 3,
+        "fact": "Lovebird membentuk ikatan yang sangat kuat dengan pasangannya dan bisa menjadi depresi jika terpisah. Mereka berbagi makanan beak-to-beak sebagai tanda kasih sayang.",
+        "image": "images/burung_lovebirds.jpg"
+    }
+]
+
