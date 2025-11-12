@@ -88,10 +88,13 @@ body{
 }
 
 .container{
-    width: calc(100% - 300px);
+    width: 100%;
     max-width: 1200px;
-    margin-left: 300px;
+    margin: 0 auto;
     padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 h1{text-align:center;margin-bottom:0.5rem;}
@@ -104,6 +107,8 @@ h1{text-align:center;margin-bottom:0.5rem;}
     justify-content: center;
     align-items: center;
     gap: 1rem;
+    width: 100%;
+    max-width: 800px;
 }
 
 #animal-type-filter {
@@ -152,17 +157,88 @@ h1{text-align:center;margin-bottom:0.5rem;}
     display:grid;
     grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
     gap:2rem;
+    /* Make each grid row use equal height so cards align neatly */
+    grid-auto-rows: 1fr;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+    .navigation {
+        padding: 0.75rem 1rem;
+        gap: 1rem;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .logo { font-size: 1.1rem; }
+
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        margin-bottom: 1rem;
+        left: auto;
+        top: auto;
+        box-shadow: none;
+        padding: 1rem;
+        background: rgba(255,255,255,0.98);
+    }
+
+    .container{
+        width: 100%;
+        max-width: 100%;
+        margin-left: 0;
+        padding: 1rem;
+    }
+
+    .filter-section {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .cards-container{
+        grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+        gap:1rem;
+    }
+
+    .card img{ max-height:160px; }
+
+    .fact-image { max-height:200px; }
+}
+
+@media (max-width: 600px) {
+    .navigation { padding: 0.5rem 0.75rem; }
+    .nav-link { padding: 0.4rem 0.6rem; font-size: 0.95rem; }
+    .dark-toggle { margin-left: 0; }
+
+    .filter-section { align-items: stretch; }
+    #animal-type-filter, #search-bar { width: 100%; }
+
+    .cards-container{ grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); }
+    .card img{ max-height:140px; }
+    .fact-image { max-height:160px; }
+
+    .fact-card { padding: 1rem; }
+    .large-button { width: 100%; }
 }
 
 .card{
     background:var(--card-background);
     border-radius:var(--border-radius);
     box-shadow:var(--box-shadow);
-    padding:1.5rem;
+    padding:2rem;
     transition:0.3s;
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 1.5rem;
+    overflow: hidden;
+    /* Ensure consistent card width and centered content */
+    min-width: 0;
+    align-items: center;
+    text-align: center;
 }
 
 .card:hover {
@@ -192,21 +268,38 @@ h1{text-align:center;margin-bottom:0.5rem;}
 
 .card img{
     width:100%;
-    height:200px;
-    object-fit:cover;
-    border-radius:var(--border-radius);
-    margin-bottom:1rem;
+    height:250px; /* fixed height for consistency */
+    object-fit:contain;
+    border-radius:calc(var(--border-radius) - 6px);
+    margin: 0 auto 0.5rem;
+    display: block;
 }
 
 .card h2{font-size:1.3rem;color:var(--text-primary);}
 
 .info-section{color:var(--text-secondary);margin-bottom:0.5rem;}
-.fact-section{font-size:0.95rem;color:var(--text-secondary);display:flex;align-items:flex-start;gap:0.5rem;}
+.fact-section{
+    font-size:0.95rem;
+    color:var(--text-secondary);
+    text-align: center;
+    gap:0.5rem;
+    /* Ensure consistent height */
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
 .favorite-btn{background:none;border:none;cursor:pointer;font-size:1.2rem;color:#ff4b4b;}
 .favorite-btn:hover{transform:scale(1.2);}
 
-.share-buttons{margin-top:1rem;display:flex;gap:0.5rem;}
+.share-buttons{
+    margin-top:auto;
+    display:flex;
+    gap:0.5rem;
+    align-self:center;
+    justify-content: center;
+}
 .share-btn{background:var(--primary-color);border:none;color:#fff;padding:0.5rem 0.7rem;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:0.3s;}
 .share-btn i{font-size:1rem;}
 .share-btn:hover{transform:scale(1.1);}
@@ -231,13 +324,19 @@ h1{text-align:center;margin-bottom:0.5rem;}
     border-radius: var(--border-radius);
     box-shadow: var(--box-shadow);
     padding: 2rem;
+    overflow: hidden; /* ensure inner images respect rounded corners */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* keep share buttons at bottom */
+    min-height: 420px; /* ensure enough space for image + text + buttons */
 }
 
 .fact-image {
     width: 100%;
-    height: 300px;
-    object-fit: cover;
-    border-radius: var(--border-radius);
+    height: auto; /* keep aspect ratio and avoid cropping */
+    max-height: 420px; /* limit very tall images */
+    object-fit: contain;
+    border-radius: calc(var(--border-radius) - 6px);
     margin-bottom: 1.5rem;
 }
 
@@ -287,3 +386,195 @@ h1{text-align:center;margin-bottom:0.5rem;}
 
 .fade-in{animation:fadeIn 0.5s ease-out forwards;}
 @keyframes fadeIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+/* === FAVORITES BAR === */
+.favorites-bar {
+    margin: 2rem 0;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 1rem 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    width: 100%;
+    max-width: 1000px;
+}
+
+.favorites-bar h3 {
+    margin-bottom: 1rem;
+    color: #e63946;
+    text-align: center;
+}
+
+.favorites-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.favorite-item {
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 10px;
+    padding: 0.5rem 0.8rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.favorite-item:hover {
+    transform: translateY(-3px);
+}
+
+.favorite-item img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 10px;
+}
+
+.favorite-item span {
+    font-weight: 600;
+    margin-right: 8px;
+    color: var(--text-primary);
+}
+
+.favorite-item .remove-fav {
+    background: none;
+    border: none;
+    color: #d9534f;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: 0.2s;
+}
+
+.favorite-item .remove-fav:hover {
+    color: #a94442;
+    transform: scale(1.2);
+}
+
+.no-favorites {
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+/* === DARK MODE === */
+body.dark-mode {
+    background: linear-gradient(135deg,#232526,#414345);
+    color: #f5f5f5;
+}
+body.dark-mode .navigation,
+body.dark-mode .card,
+body.dark-mode .favorites-bar {
+    background: rgba(40, 40, 40, 0.95);
+    color: #f5f5f5;
+}
+body.dark-mode .nav-link.active {
+    background: #4CAF50;
+}
+body.dark-mode .card h2, 
+body.dark-mode .info-section,
+body.dark-mode .fact-section {
+    color: #ddd;
+}
+
+/* Improve readability for random facts card in dark mode */
+body.dark-mode .fact-card {
+    background: rgba(28,28,28,0.96);
+    color: #ececec;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+}
+
+body.dark-mode .fact-card h2 {
+    color: #fff;
+}
+
+body.dark-mode .fact-content p,
+body.dark-mode .fact-details,
+body.dark-mode .fact-text {
+    color: #dcdcdc;
+}
+
+body.dark-mode .tag {
+    background: rgba(255,255,255,0.03);
+    color: #e6e6e6;
+}
+
+body.dark-mode .fact-image {
+    border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* make the large button slightly brighter on dark so it's visible */
+body.dark-mode .large-button {
+    background: #3ea34a; /* slightly brighter green */
+}
+
+/* ensure share buttons are visible */
+body.dark-mode .share-btn { background: #2f8f3f; }
+
+/* === DARK TOGGLE BUTTON === */
+.dark-toggle {
+    margin-left: auto;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: var(--text-primary);
+}
+body.dark-mode .dark-toggle {
+    color: #fff;
+}
+
+/* === SEARCH BAR === */
+#search-bar {
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    min-width: 200px;
+    font-size: 1rem;
+}
+
+/* === TOAST NOTIFICATION === */
+.toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #4CAF50;
+    color: white;
+    padding: 0.8rem 1.2rem;
+    border-radius: 10px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+    z-index: 9999;
+}
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Highlight saat klik dari bar favorit */
+.highlight {
+    outline: 3px solid #4CAF50;
+    box-shadow: 0 0 15px rgba(76, 175, 80, 0.7);
+    transition: outline 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Toast notification */
+.toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #4CAF50;
+    color: white;
+    padding: 0.8rem 1.2rem;
+    border-radius: 10px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+    z-index: 9999;
+}
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
