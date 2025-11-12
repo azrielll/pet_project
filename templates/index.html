@@ -138,18 +138,45 @@
                 const type = typeFilter.value;
                 const url = type ? `/random_animal?type=${encodeURIComponent(type)}` : '/random_animal';
 
-                const promises = Array(6).fill().map(() => 
+                const desired = 6;
+                // Try more samples than needed to reduce chance of duplicates
+                const sampleCount = 12;
+                const promises = Array(sampleCount).fill().map(() =>
                     fetch(url)
                         .then(res => res.ok ? res.json() : null)
                         .catch(() => null)
                 );
 
-                const animals = (await Promise.all(promises)).filter(Boolean);
+                const samples = (await Promise.all(promises)).filter(Boolean);
 
-                // Hapus duplikat berdasarkan ID
-                const uniqueAnimals = animals.filter(
-                    (a, index, self) => index === self.findIndex(t => t.id === a.id)
-                );
+                // Remove duplicates by ID
+                let uniqueAnimals = samples.filter((a, index, self) => index === self.findIndex(t => t.id === a.id));
+
+                // If we still have fewer than desired (because dataset small or many duplicates),
+                // try to pad from the full list (/animals) respecting the selected type.
+                if (uniqueAnimals.length < desired) {
+                    try {
+                        const allRes = await fetch('/animals');
+                        if (allRes.ok) {
+                            const all = await allRes.json();
+                            let pool = all.filter(a => !uniqueAnimals.some(u => u.id === a.id));
+                            if (type) pool = pool.filter(a => a.type === type);
+                            // shuffle pool
+                            for (let i = pool.length - 1; i > 0; i--) {
+                                const j = Math.floor(Math.random() * (i + 1));
+                                [pool[i], pool[j]] = [pool[j], pool[i]];
+                            }
+                            while (uniqueAnimals.length < desired && pool.length) {
+                                uniqueAnimals.push(pool.shift());
+                            }
+                        }
+                    } catch (e) {
+                        console.warn('Could not pad animals from /animals', e);
+                    }
+                }
+
+                // Keep only up to desired number
+                uniqueAnimals = uniqueAnimals.slice(0, desired);
 
                 allAnimals = uniqueAnimals;
                 loadingSpinner.classList.remove('active');
@@ -176,13 +203,46 @@
             }
         }
 
-        // 🔹 Pencarian
-        function filterAnimals() {
-            const query = searchBar.value.toLowerCase();
-            cardsContainer.querySelectorAll('.card').forEach(card => {
-                const name = card.querySelector('h2').textContent.toLowerCase();
-                card.style.display = name.includes(query) ? 'flex' : 'none';
-            });
+        // 🔹 Pencarian - gunakan seluruh dataset agar semua hewan dapat dicari
+        async function filterAnimals() {
+            const query = searchBar.value.trim().toLowerCase();
+            const selectedType = typeFilter.value;
+
+            // Jika query kosong, tampilkan ulang sampel acak
+            if (!query) {
+                loadAnimals();
+                return;
+            }
+
+            try {
+                const res = await fetch('/animals');
+                if (!res.ok) throw new Error('Gagal mengambil data hewan');
+                const all = await res.json();
+
+                // Filter berdasarkan query dan tipe (jika dipilih)
+                const matches = all.filter(a => {
+                    const inType = !selectedType || a.type === selectedType;
+                    const inName = a.name.toLowerCase().includes(query);
+                    const inFact = (a.fact || '').toLowerCase().includes(query);
+                    return inType && (inName || inFact);
+                });
+
+                // Render hasil pencarian
+                cardsContainer.innerHTML = '';
+                if (matches.length === 0) {
+                    cardsContainer.innerHTML = `
+                        <div class="no-results">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <p>Tidak ada hewan sesuai pencarian.</p>
+                        </div>`;
+                    return;
+                }
+
+                matches.forEach(animal => createAnimalCard(animal));
+            } catch (err) {
+                console.error('Error saat mencari hewan:', err);
+                showToast('Gagal melakukan pencarian', '#f44336');
+            }
         }
 
         // 🔹 Buat kartu hewan
@@ -280,10 +340,27 @@
             applyTheme(newTheme);
         });
 
+        // Small debounce utility to avoid excessive requests while typing
+        function debounce(fn, wait = 250) {
+            let t;
+            return (...args) => {
+                clearTimeout(t);
+                t = setTimeout(() => fn(...args), wait);
+            };
+        }
+
         // Event listeners
-        typeFilter.addEventListener('change', loadAnimals);
-        refreshBtn.addEventListener('click', loadAnimals);
-        searchBar.addEventListener('input', filterAnimals);
+        typeFilter.addEventListener('change', () => {
+            // If there's an active search query, re-run search with new type filter
+            if (searchBar.value.trim()) filterAnimals();
+            else loadAnimals();
+        });
+        refreshBtn.addEventListener('click', () => {
+            // Clear search and reload sample
+            searchBar.value = '';
+            loadAnimals();
+        });
+    searchBar.addEventListener('input', debounce(filterAnimals, 250));
 
         // Init
         loadAnimalTypes().then(loadAnimals);

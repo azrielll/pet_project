@@ -32,6 +32,16 @@ def animal_types():
     return jsonify(types)
 
 
+@app.route('/animals')
+def all_animals():
+    """Return the full list of animals as JSON.
+
+    Used by the client-side search to filter across all items, not just
+    the random sample shown on the homepage.
+    """
+    return jsonify(animals)
+
+
 @app.route('/images/<path:filename>')
 def serve_image(filename):
     """Serve image files from the project-level images/ folder.
